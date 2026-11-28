@@ -68,6 +68,6 @@ const q=document.getElementById('q'),items=[...document.querySelectorAll('detail
 q.addEventListener('input',()=>{const s=q.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 items.forEach(d=>{d.style.display=d.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(s)?'':'none'})});
 function ouvrir(){const id=decodeURIComponent(location.hash.slice(1));const d=id&&document.getElementById(id);if(d){d.open=true;d.scrollIntoView()}}
-window.addEventListener('hashchange',ouvrir);ouvrir();
+window.addEventListener('hashchange',ouvrir);ouvrir();window.addEventListener('load',()=>setTimeout(ouvrir,60));
 </script>
 </body></html>
